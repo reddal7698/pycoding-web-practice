@@ -25,6 +25,9 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	runtimeOnly 'com.mysql:mysql-connector-j'
 	// chapter04에서 추가 END
+	// chapter05에서 추가 START
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// chapter05에서 추가 END
 }
 
 tasks.named('test') {

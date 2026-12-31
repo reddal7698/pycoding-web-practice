@@ -44,4 +44,14 @@ public class Todo {
     public boolean isCompleted() {
         return completed;
     }
+
+    public void update(String title, LocalDate dueDate, boolean completed) {
+        this.title = title;
+        this.dueDate = dueDate;
+        this.completed = completed;
+    }
+
+    public void changeStatus(boolean completed) {
+        this.completed = completed;
+    }
 }
