@@ -1,3 +1,12 @@
 spring:
   application:
     name: backend
+  config:
+    import: "optional:file:./config/application-local.yml"
+  datasource:
+    url: "jdbc:mysql://127.0.0.1:3306/pycoding_practice"
+    username: pycoding_app
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
