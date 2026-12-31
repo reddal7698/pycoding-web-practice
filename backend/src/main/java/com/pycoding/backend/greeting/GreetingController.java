@@ -9,6 +9,6 @@ import java.util.Map;
 public class GreetingController {
     @GetMapping("/api/greeting")
     public Map<String, String> greeting() {
-        return Map.of("message", "안녕하세요, 파이코딩입니다!");
+        return Map.of("message", "첫 연결에 성공했습니다!");
     }
 }
