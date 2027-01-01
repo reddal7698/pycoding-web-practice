@@ -28,6 +28,9 @@ dependencies {
 	// chapter05에서 추가 START
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	// chapter05에서 추가 END
+	// chapter07에서 추가 START
+	implementation 'org.springframework.security:spring-security-crypto'
+	// chapter07에서 추가 END
 }
 
 tasks.named('test') {
