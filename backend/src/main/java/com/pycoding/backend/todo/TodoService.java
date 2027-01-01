@@ -1,51 +1,63 @@
 package com.pycoding.backend.todo;
 
+import com.pycoding.backend.member.MemberReposotory;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 
 import java.util.List;
 
 @Service
+@Transactional
 public class TodoService {
-    private final TodoRepository repository;
+    private final TodoRepository todos;
+    private final MemberReposotory members;
 
-    public TodoService(TodoRepository repository) {
-        this.repository = repository;
+    public TodoService(TodoRepository todos, MemberReposotory members) {
+        this.todos = todos;
+        this.members = members;
     }
 
-    @Transactional
+    private Long myId() {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if(auth == null || !auth.isAuthenticated()) {
+            throw new AccessDeniedException("로그인이 필요합니다.");
+        }
+        return members.findByUsername(auth.getName())
+                .orElseThrow(() -> new org.springframework.security.access.AccessDeniedException("회원 정보 없음")).getId();
+    }
+
+    private Todo mine(Long id) {
+        return todos.findByIdAndMemberId(id, myId())
+                .orElseThrow(() -> new TodoNotFoundException(id));
+    }
+
     public TodoResponse create(TodoCreateRequest request) {
-        Todo todo = new Todo(request.title().strip(), request.dueDate());
-        return TodoResponse.from(repository.save(todo));
+        Todo todo = new Todo(request.title().strip(), request.dueDate(), myId());
+        return TodoResponse.from(todos.save(todo));
     }
 
     @Transactional(readOnly = true)
     public List<TodoResponse> findAll() {
-        Sort order = Sort.by(Sort.Direction.DESC, "id");
-        return repository.findAll(order).stream().map(TodoResponse::from).toList();
+        return todos.findByMemberIdOrderByIdDesc(myId()).stream()
+                .map(TodoResponse::from).toList();
     }
 
-    private Todo findTodo(Long id) {
-        return repository.findById(id).orElseThrow(() -> new TodoNotFoundException(id));
-    }
-
-    @Transactional
     public TodoResponse update(Long id, TodoUpdateRequest request) {
-        Todo todo = findTodo(id);
+        Todo todo = mine(id);
         todo.update(request.title().strip(), request.dueDate(), request.completed());
         return TodoResponse.from(todo);
     }
 
-    @Transactional
     public TodoResponse changeStatus(Long id, TodoStatusRequest request) {
-        Todo todo = findTodo(id);
+        Todo todo = mine(id);
         todo.changeStatus(request.completed());
         return TodoResponse.from(todo);
     }
-
-    @Transactional
     public void delete(Long id) {
-        repository.deleteById(id);
+        todos.delete(mine(id));
     }
 }

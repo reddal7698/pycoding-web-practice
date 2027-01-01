@@ -1,10 +1,39 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import { userAuthStore } from "./stores/auth.ts";
+
+const auth = userAuthStore();
+const router = useRouter();
+const error = ref("");
+const busy = ref(false);
+
+async function leave() {
+  if (busy.value) return;
+  busy.value = true;
+  error.value = "";
+  try {
+    await auth.signOut();
+    await router.replace("/login");
+  } catch {
+    error.value = "로그아웃 결과를 확인하려면 새로고침하세요.";
+  } finally {
+    busy.value = false;
+  }
+}
+</script>
 
 <template>
   <nav class="menu" aria-label="주 메뉴">
     <strong>파이코딩</strong>
-    <RouterLink to="/">할 일</RouterLink>
-    <RouterLink to="/signup">회원가입</RouterLink>
+    <template v-if="auth.user">
+      <span>{{ auth.user.username }}님</span>
+      <button @click="leave" :disabled="busy">로그아웃</button>
+    </template>
+    <template v-else>
+      <RouterLink to="/login">로그인</RouterLink>
+      <RouterLink to="/signup">회원가입</RouterLink>
+    </template>
   </nav>
   <RouterView />
 </template>
