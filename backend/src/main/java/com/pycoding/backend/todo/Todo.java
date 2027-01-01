@@ -20,13 +20,17 @@ public class Todo {
     @Column(name = "completed", nullable = false)
     private boolean completed;
 
+    @Column(name = "member_id", nullable = false)
+    private Long memberId;
+
     protected  Todo() {
     }
 
-    public Todo(String title, LocalDate dueDate) {
+    public Todo(String title, LocalDate dueDate, Long memberId) {
         this.title = title;
         this.dueDate = dueDate;
         this.completed = false;
+        this.memberId = memberId;
     }
 
     public Long getId() {
