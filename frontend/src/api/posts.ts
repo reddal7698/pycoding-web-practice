@@ -1,8 +1,10 @@
 import { http } from "./http.ts";
 
-export async function getPosts() {
-  const { data } = await http.get("/posts");
-  if (!Array.isArray(data)) throw new Error("목록 응답 형식 오류");
+export async function getPosts(keyword: string, page: number) {
+  const { data } = await http.get("/posts", {
+    params: { keyword, page: page - 1 },
+  });
+  if (!Array.isArray(data?.items) || data.page !== page - 1) throw new Error("목록 응답 형식 오류");
   return data;
 }
 

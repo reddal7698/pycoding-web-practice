@@ -1,6 +1,8 @@
 package com.pycoding.backend.post;
 
 import com.pycoding.backend.member.MemberReposotory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,9 +19,14 @@ public class PostService {
         this.members = members;
     }
 
-    public List<PostSummary> recent() {
-        return posts.findTop10ByOrderByCreatedAtDescIdDesc().stream()
-                .map(PostSummary::from).toList();
+    public PostPage list(int page, String keyword) {
+        var order = Sort.by(Sort.Direction.DESC, "createdAt", "id");
+        var pageable = PageRequest.of(page, PostPage.SIZE, order);
+        String word = keyword.strip();
+        var result = word.isEmpty()
+                ? posts.findAll(pageable)
+                : posts.findByTitleContainingOrContentContaining(word, word, pageable);
+        return PostPage.from(result);
     }
 
     private Post find(Long id) {
