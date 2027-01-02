@@ -1,6 +1,7 @@
 import { createApp } from "vue";
 import { createPinia } from "pinia";
 import "./todo.css";
+import "./board.css";
 import App from "./App.vue";
 import router from "./router.ts";
 import { userAuthStore } from "./stores/auth.ts";

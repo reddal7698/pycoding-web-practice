@@ -27,6 +27,12 @@ async function leave() {
   <nav class="menu" aria-label="주 메뉴">
     <strong>파이코딩</strong>
     <template v-if="auth.user">
+      <RouterLink to="/">할 일</RouterLink>
+      <RouterLink
+        to="/posts"
+        :class="$route.path.startsWith(`/posts/`) ? `router-link-active` : undefined"
+        >게시판</RouterLink
+      >
       <span>{{ auth.user.username }}님</span>
       <button @click="leave" :disabled="busy">로그아웃</button>
     </template>
@@ -35,7 +41,7 @@ async function leave() {
       <RouterLink to="/signup">회원가입</RouterLink>
     </template>
   </nav>
-  <RouterView />
+  <RouterView :key="$route.path" />
 </template>
 
 <style>

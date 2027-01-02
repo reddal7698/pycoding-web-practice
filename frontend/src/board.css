@@ -1,0 +1,73 @@
+.board {
+  overflow-wrap: anywhere;
+}
+.board a {
+  color: #006551;
+  text-underline-offset: 4px;
+}
+.board header {
+  margin-bottom: 18px;
+}
+.board li {
+  padding: 10px 0;
+}
+.board .number {
+  min-width: 28px;
+  color: #516574;
+}
+.board li a {
+  flex: 1 1 150px;
+  min-width: 0;
+  font-weight: bold;
+}
+.board li small {
+  min-width: 176px;
+}
+.board article {
+  margin: 18px 0;
+  padding: 22px;
+  border-radius: 12px;
+  background: #f2f7f7;
+}
+.board h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+.board .body {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+.board form,
+.board form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.board textarea {
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  border: 1px solid #b6c9cf;
+  padding: 12px;
+  border-radius: 8px;
+}
+.board [aria-invalid="true"] {
+  border: 2px solid #a32c2c;
+}
+.board .notice {
+  color: #006551;
+  font-weight: bold;
+}
+.board .confirm {
+  padding: 16px;
+  background: #fff3e6;
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .board li {
+    gap: 3px;
+  }
+  .board li small {
+    width: 100%;
+    padding-left: 32px;
+  }
+}

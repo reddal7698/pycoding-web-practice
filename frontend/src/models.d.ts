@@ -16,6 +16,32 @@ interface SignedUser {
   username: string;
 }
 
+// 게시판과 댓글
+interface PostInput {
+  title: string;
+  content: string;
+}
+interface PostRow {
+  id: number;
+  title: string;
+  author: string;
+  createdAt: string;
+}
+interface PostDetail extends PostRow {
+  content: string;
+}
+interface CommentRow {
+  id: number;
+  author: string;
+  content: string;
+  createdAt: string;
+}
+interface PostInfo {
+  liked: boolean;
+  likes: number;
+  attached: boolean;
+}
+
 // 일정과 가계부
 interface ScheduleInput {
   title: string;
