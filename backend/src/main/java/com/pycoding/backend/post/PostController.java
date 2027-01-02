@@ -3,6 +3,7 @@ package com.pycoding.backend.post;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.security.Principal;
 import java.util.List;
@@ -17,8 +18,12 @@ public class PostController {
     }
 
     @GetMapping
-    public List<PostSummary> recent() {
-        return service.recent();
+    public PostPage list(@RequestParam(name = "page", defaultValue = "0") int page,
+                         @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+        if(page < 0 || page > 999_999) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid page number");
+        }
+        return service.list(page, keyword);
     }
 
     @GetMapping("/{id}")

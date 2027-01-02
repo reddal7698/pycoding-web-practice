@@ -71,3 +71,37 @@
     padding-left: 32px;
   }
 }
+.board form.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+.search input {
+  flex: 1 1 180px;
+}
+.board .pages {
+  justify-content: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.pages button {
+  padding: 7px 11px;
+}
+.pages [aria-current="page"] {
+  background: #00735c;
+  border-color: #00735c;
+  color: white;
+}
+.board .summary {
+  color: #38556b;
+  margin: 16px 0;
+}
+@media (max-width: 600px) {
+  .board .search input {
+    flex-basis: 100%;
+  }
+  .pages button {
+    padding: 6px 9px;
+  }
+}
